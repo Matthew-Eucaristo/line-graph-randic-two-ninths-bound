@@ -9,7 +9,7 @@ Let $R(G) = \sum_{uv \in E(G)} (d_G(u) d_G(v))^{-1/2}$ be the Randic index of a 
 1. **Disproof of Problem 1 (Part 2) for simple bipartite graphs (Theorem 1):**
    For integers $k, s, m \ge 2$, the 4-layer connected simple bipartite graph $F(k, s, m)$ on $k + s + 2sm$ vertices has $|E(F)| = s(k + 2m)$ edges and
    $$R(L(F(k, s, 3k))) < \frac{|E(F(k, s, 3k))|}{4}$$
-   for all sufficiently large $k, s$ (explicitly, $k = 500, s = 10^6, m = 1500$ gives $R(L(F))/|E(F)| \approx 0.246299 < 1/4$; and $k \ge 577, s = k^2, m = 3k$ works analytically for all $k \ge 577$). In particular, the answer to *"Does $R(L(F)) > |E(F)|/4$ hold for every connected simple graph $F$ with at least two edges?"* is **no**.
+   for all sufficiently large $k, s$ (explicitly, $k = 500, s = 10^6, m = 1500$ gives $R(L(F))/|E(F)| \approx 0.246299 < 1/4$; and $k \ge 585, s = k^2, m = 3k$ works analytically for all $k \ge 585$). In particular, the answer to *"Does $R(L(F)) > |E(F)|/4$ hold for every connected simple graph $F$ with at least two edges?"* is **no**.
 
 2. **Improved upper bound $\inf R(G)/|V(G)| \le 2/9$ (Theorem 2):**
    For every $L \ge 2$ and $M \ge 4$, the $(L+2)$-layer connected simple bipartite cascade $F_{L, M}$ (built from $K_{M^{L-1}, M^L}$, explicit simple circulant biregular bipartite layers of branching ratio $2$, and a pendant matching) satisfies
