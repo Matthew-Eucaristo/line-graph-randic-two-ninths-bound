@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\title{Simple-Graph Counterexamples and a $2/9$ Upper Bound for the Claw-Free Randi\'c Problem}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the second question and sharpen the upper bound in the first question of Problem~1 of \texttt{arXiv:2612.04870}. First, we construct an explicit family of connected simple bipartite graphs $F(k,s,m)$ whose line graphs satisfy $R(L(F)) < |E(F)|/4$, giving a negative answer to whether $R(L(F)) > |E(F)|/4$ holds for every connected simple graph $F$ with at least two edges. Second, we construct an $(L+2)$-layer simple biregular bipartite cascade $F_{L,M}$ showing that
+\[
+\inf_{\substack{G\text{ connected}\\\text{claw-free}}} \frac{R(G)}{|V(G)|}
+\;\le\;
+\inf_{\substack{F\text{ connected simple}\\\text{bipartite, }|E(F)|\ge 2}} \frac{R(L(F))}{|E(F)|}
+\;\le\;
+\frac{2}{9},
+\]
+strictly improving the upper bound $\sqrt{3}-\frac{3}{2}\approx 0.23205$ of \texttt{arXiv:2612.04870}.
+\end{abstract}
+
+\section{Preliminaries}
+For a finite simple graph $H=(V,E)$, the \emph{Randi\'c index} is
+\[
+R(H) = \sum_{uv \in E(H)} \frac{1}{\sqrt{d_H(u)\,d_H(v)}}.
+\]
+For a finite simple graph $F$, its \emph{line graph} $L(F)$ has vertex set $E(F)$ with two edges adjacent in $L(F)$ iff they share a vertex in $F$. Every line graph is claw-free, and for every edge $e=xy\in E(F)$ its degree in $L(F)$ is $d_{L(F)}(e)=d_F(x)+d_F(y)-2$.
+
+\section{Simple Bipartite Counterexamples to $R(L(F)) > |E(F)|/4$}
+
+For integers $k,s,m\ge 2$, define the 4-layer graph $F(k,s,m)$ with pairwise disjoint vertex layers
+\[
+V_0 = \{r_1,\dots,r_k\}, \quad
+V_1 = \{x_1,\dots,x_s\}, \quad
+V_2 = \{y_{i,j} : 1\le i\le s,\ 1\le j\le m\}, \quad
+V_3 = \{z_{i,j} : 1\le i\le s,\ 1\le j\le m\},
+\]
+and edge set $E(F)=E_0\sqcup E_1\sqcup E_2$, where
+$E_0=\{r_a x_i : 1\le a\le k,\ 1\le i\le s\}$,
+$E_1=\{x_i y_{i,j} : 1\le i\le s,\ 1\le j\le m\}$, and
+$E_2=\{y_{i,j} z_{i,j} : 1\le i\le s,\ 1\le j\le m\}$.
+Clearly $F(k,s,m)$ is a connected simple bipartite graph (with bipartition $(V_0\cup V_2, V_1\cup V_3)$) having $|E(F)| = s(k+2m)$ edges.
+
+\begin{theorem}\label{thm:disproof}
+For all integers $k,s,m\ge 2$,
+\begin{equation}\label{eq:exact-F}
+R\bigl(L(F(k,s,m))\bigr)
+= \frac{k\binom{s}{2}+s\binom{k}{2}}{s+k+m-2}
++ \frac{s\binom{m}{2}}{k+m}
++ \frac{skm}{\sqrt{(s+k+m-2)(k+m)}}
++ \frac{sm}{\sqrt{k+m}}.
+\end{equation}
+In particular, for every integer $k\ge 585$, the connected simple bipartite graph $F(k, k^2, 3k)$ satisfies $R(L(F)) < |E(F)|/4$. Moreover, $F(500, 10^6, 1500)$ already satisfies $R(L(F))/|E(F)| < 0.2463 < 1/4$.
+\end{theorem}
+
+\begin{proof}
+The vertex degrees in $F(k,s,m)$ are $d_F(r_a)=s$, $d_F(x_i)=k+m$, $d_F(y_{i,j})=2$, and $d_F(z_{i,j})=1$. Hence the vertex degrees in $L(F)$ are:
+\[
+d_0 := d_{L(F)}(e) = s+k+m-2 \ (e\in E_0),\quad
+d_1 := d_{L(F)}(e) = k+m \ (e\in E_1),\quad
+d_2 := d_{L(F)}(e) = 1 \ (e\in E_2).
+\]
+Each vertex $v\in V(F)$ contributes a clique of $\binom{d_F(v)}{2}$ edges to $L(F)$, and these cliques partition $E(L(F))$:
+\begin{itemize}
+  \item At $V_0$: $k\binom{s}{2}$ edges of type $E_0\text{--}E_0$, each of weight $1/d_0$.
+  \item At $V_1$: $s\binom{k}{2}$ edges of type $E_0\text{--}E_0$ (weight $1/d_0$), $s\binom{m}{2}$ edges of type $E_1\text{--}E_1$ (weight $1/d_1$), and $skm$ edges of type $E_0\text{--}E_1$ (weight $1/\sqrt{d_0 d_1}$).
+  \item At $V_2$: $sm$ edges of type $E_1\text{--}E_2$ (weight $1/\sqrt{d_1 \cdot 1}$).
+  \item At $V_3$: no edges in $L(F)$.
+\end{itemize}
+Summing these five contributions yields~\eqref{eq:exact-F}.
+
+Now set $m=3k$ and $s=k^2$ with $k\ge 585$. Then $|E(F)| = 7sk$, $d_0 = s+4k-2 > s$, and $d_1 = 4k$. Dividing~\eqref{eq:exact-F} by $sk$ gives:
+\[
+\frac{R(L(F))}{sk}
+< \frac{s-1}{2s} + \frac{k-1}{2s} + \frac{9k}{8k} + \frac{3k}{\sqrt{s\cdot 4k}} + \frac{3}{\sqrt{4k}}
+< \frac{1}{2} + \frac{1}{2k} + \frac{9}{8} + \frac{3}{2\sqrt{k}} + \frac{3}{2\sqrt{k}}
+= \frac{13}{8} + \frac{1}{2k} + \frac{3}{\sqrt{k}}.
+\]
+For $k\ge 585$, we have $\sqrt{k} > 24.186$, so $\frac{3}{\sqrt{k}} < 0.12404$ and $\frac{1}{2k} < 0.00086$, whose sum is $< 0.12490 < \frac{1}{8}$. Thus $R(L(F)) < \frac{7}{4}sk = \frac{1}{4}|E(F)|$ for all $k\ge 585$. Direct evaluation of~\eqref{eq:exact-F} at $(k,s,m)=(500,10^6,1500)$ gives $R(L(F))/|E(F)| \approx 0.246299 < 1/4$.
+\end{proof}
+
+\section{A $2/9$ Upper Bound via Simple Bipartite Cascades}
+
+For integers $L\ge 2$ and $M\ge 4$, define parameters $a_j := M^{L-j}$ ($1\le j\le L$) and $b_j := 2 a_j$ ($1\le j\le L-1$). Define $(L+2)$ pairwise disjoint vertex layers $V_0, V_1, \dots, V_{L+1}$ of sizes
+\[
+v_0 := M^{L-1}, \qquad
+v_1 := M^L, \qquad
+v_j := 2^{j-1} M^{L+j-1} \quad (2\le j\le L), \qquad
+v_{L+1} := v_L.
+\]
+Identify each $V_j$ with $\mathbb{Z}_{v_j}$ and define the edge set $E(F_{L,M}) = \bigsqcup_{j=0}^{L} E_j$ between consecutive layers:
+\begin{itemize}
+  \item $E_0$: all edges of the complete bipartite graph $K_{v_0, v_1}$ between $V_0$ and $V_1$.
+  \item $E_j$ ($1\le j\le L-1$): each $u\in\mathbb{Z}_{v_j}$ is joined to the $b_j$ vertices $\{(u b_j + t)\bmod v_{j+1} : 0\le t < b_j\}\subseteq \mathbb{Z}_{v_{j+1}}$.
+  \item $E_L$: the perfect matching $\{ (u, u) : u\in\mathbb{Z}_{v_L} \}$ between $V_L$ and $V_{L+1}$.
+\end{itemize}
+
+\begin{proposition}\label{prop:simple}
+For all $L\ge 2$ and $M\ge 4$, $F_{L,M}$ is a connected simple bipartite graph with $|E_j| = 2^j M^{2L-1}$ ($0\le j\le L-1$), $|E_L| = 2^{L-1} M^{2L-1}$, total edge count
+\[
+|E(F_{L,M})| = M^{2L-1}\left(\frac{3}{2}\cdot 2^L - 1\right),
+\]
+and vertex degrees $d_F(V_0)=M^L$, $d_F(V_j)=3M^{L-j}$ ($1\le j\le L-1$), $d_F(V_L)=2$, and $d_F(V_{L+1})=1$.
+\end{proposition}
+
+\begin{proof}
+For every $1\le j\le L-1$, we have $v_j b_j = 2^{j-1}M^{L+j-1}\cdot 2M^{L-j} = 2^j M^{2L-1}$ and $v_{j+1} a_{j+1} = 2^j M^{L+j}\cdot M^{L-j-1} = 2^j M^{2L-1}$, so $v_j b_j = v_{j+1} a_{j+1}$. Moreover, $b_j = 2M^{L-j} < 2^j M^{L+j} = v_{j+1}$. Therefore, for each $u\in\mathbb{Z}_{v_j}$ the $b_j$ residues $(ub_j+t)\bmod v_{j+1}$ ($0\le t<b_j$) are pairwise distinct, so $E_j$ is simple and every $u\in V_j$ has down-degree $b_j$. As $(u,t)$ ranges over $\{0,\dots,v_j-1\}\times\{0,\dots,b_j-1\}$, the integer $ub_j+t$ takes each value in $\{0,\dots,a_{j+1}v_{j+1}-1\}$ exactly once, hitting each residue mod $v_{j+1}$ exactly $a_{j+1}$ times; since $b_j < v_{j+1}$, distinct pairs hitting the same residue have distinct $u$. Thus $E_j$ is a simple $(b_j, a_{j+1})$-biregular bipartite graph.
+
+Since $K_{v_0,v_1}$ is connected and every vertex in $V_{j+1}$ ($j\ge 1$) has $a_{j+1}\ge 1$ neighbors in $V_j$ (and every vertex in $V_{L+1}$ has degree $1$ into $V_L$), $F_{L,M}$ is connected. Bipartiteness follows from partitioning layers by parity of $j$. The degree and edge-count formulas are immediate.
+\end{proof}
+
+\begin{theorem}\label{thm:two-ninths}
+For every $L\ge 2$,
+\[
+\lim_{M\to\infty}\frac{R\bigl(L(F_{L,M})\bigr)}{|E(F_{L,M})|}
+= \frac{2\cdot 2^L - 1}{9\cdot 2^L - 6}.
+\]
+Consequently,
+\[
+\inf_{\substack{G\text{ connected}\\\text{claw-free}}} \frac{R(G)}{|V(G)|}
+\;\le\;
+\inf_{\substack{F\text{ connected simple}\\\text{bipartite, }|E(F)|\ge 2}} \frac{R(L(F))}{|E(F)|}
+\;\le\;
+\frac{2}{9}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:simple}, the vertex degrees in $L(F_{L,M})$ are constant on each layer $E_j$:
+\[
+d_0 = M^L + 3M^{L-1} - 2,\qquad
+d_j = 3M^{L-j} + 3M^{L-j-1} - 2 \ (1\le j\le L-2),\qquad
+d_{L-1} = 3M,\qquad
+d_L = 1.
+\]
+Partitioning $E(L(F_{L,M}))$ by the shared vertex $v\in V(F_{L,M})$ yields the exact identity
+\begin{align*}
+R\bigl(L(F_{L,M})\bigr)
+&= \frac{v_0\binom{v_1}{2}}{d_0}
++ \sum_{j=1}^{L-1}\left(
+  \frac{v_j\binom{a_j}{2}}{d_{j-1}}
+  + \frac{v_j\binom{b_j}{2}}{d_j}
+  + \frac{v_j a_j b_j}{\sqrt{d_{j-1} d_j}}
+\right)
++ \frac{v_L}{\sqrt{d_{L-1}}}.
+\end{align*}
+Divide both sides by $M^{2L-1}$. For fixed $L\ge 2$, as $M\to\infty$:
+\begin{itemize}
+  \item $\dfrac{v_0\binom{v_1}{2}}{M^{2L-1} d_0} = \dfrac{M^L-1}{2(M^L+3M^{L-1}-2)} \longrightarrow \dfrac{1}{2}$.
+  \item For each $1\le j\le L-1$, $v_j a_j = |E_{j-1}| = 2^{j-1} M^{2L-1}$ and $d_{j-1} = \Theta(M^{L-j+1})$ while $a_j = M^{L-j}$, so
+  \[
+  \frac{v_j\binom{a_j}{2}}{M^{2L-1} d_{j-1}} = O(M^{-1}) \longrightarrow 0.
+  \]
+  \item For each $1\le j\le L-1$, $v_j b_j = |E_j| = 2^j M^{2L-1}$ and $d_j = 3M^{L-j}(1+O(M^{-1}))$ while $b_j = 2M^{L-j}$, so
+  \[
+  \frac{v_j\binom{b_j}{2}}{M^{2L-1} d_j} = \frac{2^j (2M^{L-j}-1)}{2\cdot 3M^{L-j}(1+O(M^{-1}))} \longrightarrow \frac{2^j}{3}.
+  \]
+  \item For each $1\le j\le L-1$, $v_j a_j b_j = 2^j M^{2L-1}\cdot M^{L-j}$ while $\sqrt{d_{j-1} d_j} = \Theta(M^{L-j+1/2})$, so
+  \[
+  \frac{v_j a_j b_j}{M^{2L-1}\sqrt{d_{j-1} d_j}} = O(M^{-1/2}) \longrightarrow 0.
+  \]
+  \item Finally, $\dfrac{v_L}{M^{2L-1}\sqrt{3M}} = \dfrac{2^{L-1}}{\sqrt{3M}} \longrightarrow 0$.
+\end{itemize}
+Summing the limits and dividing by $|E(F_{L,M})|/M^{2L-1} = \frac{3}{2}\cdot 2^L - 1$ gives
+\[
+\lim_{M\to\infty}\frac{R(L(F_{L,M}))}{|E(F_{L,M})|}
+= \frac{\frac{1}{2} + \frac{1}{3}\sum_{j=1}^{L-1} 2^j}{\frac{3}{2}\cdot 2^L - 1}
+= \frac{\frac{1}{3}\cdot 2^L - \frac{1}{6}}{\frac{3}{2}\cdot 2^L - 1}
+= \frac{2\cdot 2^L - 1}{9\cdot 2^L - 6}.
+\]
+Letting $L\to\infty$ gives $2/9$. Since every $L(F_{L,M})$ is connected and claw-free with $|V(L(F_{L,M}))| = |E(F_{L,M})|$, both infima are at most $2/9$.
+\end{proof}
+
+\end{document}
